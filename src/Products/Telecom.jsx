@@ -43,6 +43,7 @@ const Telecom = () => {
                                 image={selectedItem.image}
                                 desc={selectedItem.desc}
                                 features={selectedItem.features}
+                                specifications={selectedItem.specifications}
                                 onClose={handleCloseSelectedItem}
                             />
                         </div>
@@ -76,6 +77,7 @@ const Telecom = () => {
                                 image={item.image}
                                 desc={item.desc}
                                 features={item.features}
+                                specifications={{ specifications }}
                                 onClose={handleCloseSelectedItem}
                             />
                         </div>
