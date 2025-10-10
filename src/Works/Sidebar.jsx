@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { IconChevronCompactDown } from "@tabler/icons-react";
 
-const Sidebar = ({ setActiveView }) => {
+const Sidebar = ({ setActiveView, activeView }) => {
   const [activeParent, setActiveParent] = useState(null);
 
-  // Links structure
+  // Define your sidebar links
   const links = [
     { name: "Services", view: "services", children: [] },
     {
@@ -19,13 +19,21 @@ const Sidebar = ({ setActiveView }) => {
     },
   ];
 
-  // Handle parent link click
-  const handleParentClick = (view) => {
-    if (activeParent === view) {
-      setActiveParent(null);
-    } else {
-      setActiveParent(view);
+  // Automatically open the correct parent menu if a child is active
+  useEffect(() => {
+    const parentWithActiveChild = links.find(
+      (link) =>
+        link.children &&
+        link.children.some((child) => child.view === activeView)
+    );
+    if (parentWithActiveChild) {
+      setActiveParent(parentWithActiveChild.view);
     }
+  }, [activeView]);
+
+  // Toggle dropdown open/close
+  const handleParentClick = (view) => {
+    setActiveParent((prev) => (prev === view ? null : view));
   };
 
   return (
@@ -33,23 +41,22 @@ const Sidebar = ({ setActiveView }) => {
       <div className="space-y-4">
         {links.map((link) => (
           <div key={link.view}>
-            {/* Parent link (Services / Products) */}
+            {/* Parent link */}
             <div
               className={`flex justify-start items-center space-x-2 p-3 rounded-md transition-all duration-300 
-              ${
-                activeParent === link.view
+                ${activeView === link.view
                   ? "text-[#ffbd20] font-semibold"
                   : "hover:bg-[#444444] hover:text-white text-[#b0b0b0]"
-              }`}
+                }`}
               onClick={() =>
                 link.children.length > 0 && handleParentClick(link.view)
-              } // Only toggle if it has children
+              }
             >
               <span
                 className="text-xl cursor-pointer"
                 onClick={() =>
                   link.children.length === 0 && setActiveView(link.view)
-                } // Ensure the parent link works even without children
+                }
               >
                 {link.name}
               </span>
@@ -58,25 +65,20 @@ const Sidebar = ({ setActiveView }) => {
               )}
             </div>
 
-            {/* Children (Products sublinks) */}
+            {/* Child links */}
             {link.children.length > 0 && activeParent === link.view && (
               <div className="pl-4 mt-2 space-y-2">
                 {link.children.map((childLink) => (
                   <div key={childLink.view}>
                     <div
-                      className={`p-2 rounded-md transition-all duration-300
-                      ${
-                        childLink.view === activeParent
+                      className={`p-2 rounded-md transition-all duration-300 cursor-pointer
+                        ${activeView === childLink.view
                           ? "text-[#ffbd20] font-semibold"
                           : "hover:bg-[#444444] hover:text-white text-[#b0b0b0]"
-                      }`}
+                        }`}
+                      onClick={() => setActiveView(childLink.view)}
                     >
-                      <span
-                        className="cursor-pointer"
-                        onClick={() => setActiveView(childLink.view)}
-                      >
-                        {childLink.name}
-                      </span>
+                      {childLink.name}
                     </div>
                   </div>
                 ))}

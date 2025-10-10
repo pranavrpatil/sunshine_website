@@ -5,7 +5,7 @@ import ItemCard from "./ItemCard";
 import ItemList from "./ItemsList";
 
 const Telecom = () => {
-    const [selectedItem, setSelectedItem] = useState(null);
+    const [selectedItem, setSelectedItem] = useState(TelecomData[0]);
     const [mobileView, setMobileView] = useState(false);
 
     // Unified click handler for both ItemCard and ItemList
@@ -49,7 +49,7 @@ const Telecom = () => {
                         </div>
                     )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                    {/* <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                         {TelecomData.map((item) => (
                             <div key={item.id} className="p-2">
                                 <div className="flex flex-col h-full bg-[#3a3a3a] shadow-lg rounded-lg">
@@ -65,7 +65,7 @@ const Telecom = () => {
                                 </div>
                             </div>
                         ))}
-                    </div>
+                    </div> */}
                 </div>
             ) : (
                 // Mobile view
